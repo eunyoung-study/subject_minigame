@@ -84,3 +84,45 @@ class Game:
         img = self.font.render(text, True, color)
         self.screen.blit(img, (x, y))
 
+    def run(self):
+        while self.running:
+            self.clock.tick(FPS)
+            keys = pygame.key.get_pressed()
+
+            # 이벤트 처리
+            for event in pygame.event.get():
+                if event.type == pygame.QUIT:
+                    pygame.quit()
+                    sys.exit()
+
+            # 업데이트
+            self.player.move(keys)
+
+            # 공 생성
+            self.frame_count += 1
+            if self.frame_count % self.spawn_delay == 0:
+                self.spawn_ball()
+
+            # 공 이동
+            for ball in self.balls:
+                ball.update()
+
+            # 화면 아래로 떨어진 공 삭제 및 점수 증가
+            self.balls = [b for b in self.balls if b.y < SCREEN_HEIGHT + b.radius]
+            self.score += 1
+
+            # 충돌 체크
+            self.check_collision()
+
+            # 화면 그리기
+            self.screen.fill(BLACK)
+            self.player.draw(self.screen)
+            for ball in self.balls:
+                ball.draw(self.screen)
+
+            self.draw_text(f"Score: {self.score}", 10, 10, WHITE)
+            pygame.display.flip()
+
+# 실행
+if __name__ == "__main__":
+    Game().run()
