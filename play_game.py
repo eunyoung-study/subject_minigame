@@ -1,6 +1,6 @@
 import pygame
 import random
-
+import sys
 
 # 기본 설정
 SCREEN_WIDTH = 400
@@ -55,3 +55,32 @@ class Ball:
 
     def draw(self, screen):
         pygame.draw.circle(screen, RED, (self.x, self.y), self.radius)
+
+# Game 클래스
+class Game:
+    def __init__(self):
+        pygame.init()
+        self.screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
+        pygame.display.set_caption("🎮 짱구의 공 피하기 🎮")
+        self.clock = pygame.time.Clock()
+        self.font = pygame.font.SysFont(None, 36)
+
+        self.player = Player()
+        self.balls = []
+        self.spawn_delay = 25  # 공 생성 간격
+        self.frame_count = 0
+        self.score = 0
+        self.running = True
+
+    def spawn_ball(self):
+        self.balls.append(Ball())
+
+    def check_collision(self):
+        for ball in self.balls:
+            if self.player.rect.colliderect(ball.rect):
+                self.running = False  # 충돌 시 게임 종료
+
+    def draw_text(self, text, x, y, color=BLACK):
+        img = self.font.render(text, True, color)
+        self.screen.blit(img, (x, y))
+
