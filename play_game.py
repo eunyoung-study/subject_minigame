@@ -122,6 +122,14 @@ class Game:
 
             self.draw_text(f"Score: {self.score}", 10, 10, WHITE)
             pygame.display.flip()
+        
+        # 게임 오버 화면
+        self.screen.fill(WHITE)
+        self.draw_text("Game Over!", SCREEN_WIDTH // 2 - 80, SCREEN_HEIGHT // 2 - 20, RED)
+        self.draw_text(f"Score: {self.score}", SCREEN_WIDTH // 2 - 60, SCREEN_HEIGHT // 2 + 20, BLACK)
+        pygame.display.flip()
+        pygame.time.wait(2000)
+        pygame.quit()
 
 # 실행
 if __name__ == "__main__":
