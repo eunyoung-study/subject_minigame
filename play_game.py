@@ -127,13 +127,40 @@ class Game:
             self.draw_text(f"Score: {self.score}", 10, 10, WHITE)
             pygame.display.flip()
         
-        # 게임 오버 화면
+        # --- 게임 오버 화면 ---
+        self.game_over_screen()
+
+    def game_over_screen(self):
+        # 게임 오버 후 다시하기/종료하기 선택
         self.screen.fill(WHITE)
-        self.draw_text("Game Over!", SCREEN_WIDTH // 2 - 80, SCREEN_HEIGHT // 2 - 20, RED)
-        self.draw_text(f"Score: {self.score}", SCREEN_WIDTH // 2 - 60, SCREEN_HEIGHT // 2 + 20, BLACK)
+        self.draw_text("Game Over !", SCREEN_WIDTH // 2 - 80, SCREEN_HEIGHT // 2 - 60, RED)
+        self.draw_text(f"Score: {self.score}", SCREEN_WIDTH // 2 - 60, SCREEN_HEIGHT // 2 - 20, BLACK)
+        self.draw_text("Press R to Restart", SCREEN_WIDTH // 2 - 100, SCREEN_HEIGHT // 2 + 50, BLUE)
+        self.draw_text("or Q to Quit", SCREEN_WIDTH // 2 - 60, SCREEN_HEIGHT // 2 + 90, BLUE)
         pygame.display.flip()
-        pygame.time.wait(2000)
-        pygame.quit()
+
+        waiting = True
+        while waiting:
+            for event in pygame.event.get():
+                if event.type == pygame.QUIT:
+                    pygame.quit()
+                    sys.exit()
+                if event.type == pygame.KEYDOWN:
+                    if event.key == pygame.K_r:  # 다시하기
+                        waiting = False
+                        self.restart()
+                    elif event.key == pygame.K_q:  # 종료
+                        pygame.quit()
+                        sys.exit()
+
+    def restart(self):
+        # 게임 재시작 (상태 초기화)
+        self.player = Player()
+        self.balls = []
+        self.score = 0
+        self.frame_count = 0
+        self.running = True
+        self.run()
 
 # 실행
 if __name__ == "__main__":
