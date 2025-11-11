@@ -47,6 +47,8 @@ class Ball:
         self.speed = random.randint(4, 8)
         self.rect = pygame.Rect(self.x - self.radius, self.y - self.radius,
                                 self.radius * 2, self.radius * 2)
+        self.image = pygame.image.load("images\snowball.png")
+        self.image = pygame.transform.scale(self.image, (self.radius * 2, self.radius * 2))
 
     def update(self):
         # 공 떨어지기
@@ -54,14 +56,14 @@ class Ball:
         self.rect.y = self.y
 
     def draw(self, screen):
-        pygame.draw.circle(screen, RED, (self.x, self.y), self.radius)
+        screen.blit(self.image, (self.rect.x, self.rect.y))
 
 # Game 클래스
 class Game:
     def __init__(self):
         pygame.init()
         self.screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
-        pygame.display.set_caption("🎮 짱구의 공 피하기 🎮")
+        pygame.display.set_caption("🎮 짱구의 눈덩이 피하기 🎮")
         self.clock = pygame.time.Clock()
         self.font = pygame.font.SysFont(None, 36)
 
@@ -71,6 +73,8 @@ class Game:
         self.frame_count = 0
         self.score = 0
         self.running = True
+        self.background = pygame.image.load("images\\background_winter.jpg")
+        self.background = pygame.transform.scale(self.background, (SCREEN_WIDTH, SCREEN_HEIGHT))
 
     def spawn_ball(self):
         self.balls.append(Ball())
@@ -115,7 +119,7 @@ class Game:
             self.check_collision()
 
             # 화면 그리기
-            self.screen.fill(BLACK)
+            self.screen.blit(self.background, (0, 0))
             self.player.draw(self.screen)
             for ball in self.balls:
                 ball.draw(self.screen)
